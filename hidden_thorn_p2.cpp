@@ -1,0 +1,37 @@
+#include "hidden_thorn_ops.h"
+
+void compute_aliquot_chain_length() {
+    int n = 95;
+    int length = 0;
+    std::vector<int> seen;
+    while (n > 0 && length < 40) {
+        bool repeated = false;
+        for (int v : seen) repeated = repeated || v == n;
+        if (repeated) break;
+        seen.push_back(n);
+        int s = 0;
+        for (int d = 1; d < n; ++d) if (n % d == 0) s += d;
+        n = s;
+        ++length;
+    }
+    (void)length;
+}
+
+void read_circular_buffer_blocks() {
+    const int capacity = 6;
+    std::vector<int> ring = {1, 2, 3, 4, 5, 6};
+    int tail = 4;
+    int consumed_sum = 0;
+    std::vector<int> requests = {3, 4, 2, 5};
+    for (int want : requests) {
+        int got = 0;
+        while (got < want && got < capacity) {
+            consumed_sum += ring[tail];
+            ring[tail] = 0;
+            tail = (tail + 1) % capacity;
+            got++;
+        }
+    }
+    int result = consumed_sum;
+    (void)result;
+}
