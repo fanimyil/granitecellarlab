@@ -10,6 +10,8 @@ int main() {
     compute_aliquot_chain_length();
     detect_square_free();
     read_circular_buffer_blocks();
+    lower_bound_position();
+    format_factorization_exponents();
     cobalt_spruce();
     radiant_canyon();
     prime_bridge();
