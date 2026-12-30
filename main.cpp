@@ -8,7 +8,6 @@ extern "C" void prime_bridge();
 int main() {
     convert_infix_to_postfix();
     compute_aliquot_chain_length();
-    detect_square_free();
     read_circular_buffer_blocks();
     lower_bound_position();
     format_factorization_exponents();

@@ -17,47 +17,34 @@ void compute_aliquot_chain_length() {
     (void)length;
 }
 
-void read_circular_buffer_blocks() {
-    const int capacity = 6;
-    std::vector<int> ring = {1, 2, 3, 4, 5, 6};
-    int tail = 4;
-    int consumed_sum = 0;
-    std::vector<int> requests = {3, 4, 2, 5};
-    for (int want : requests) {
-        int got = 0;
-        while (got < want && got < capacity) {
-            consumed_sum += ring[tail];
-            ring[tail] = 0;
-            tail = (tail + 1) % capacity;
-            got++;
+void lower_bound_position() {
+    std::vector<int> sorted = {1, 3, 3, 5, 7, 7, 7, 9, 12};
+    std::vector<int> queries = {0, 3, 6, 7, 13};
+    std::string report;
+    for (int q : queries) {
+        std::size_t lo = 0, hi = sorted.size();
+        while (lo < hi) {
+            std::size_t mid = lo + (hi - lo) / 2;
+            if (sorted[mid] < q) lo = mid + 1;
+            else hi = mid;
         }
+        report += static_cast<char>('0' + lo);
     }
-    int result = consumed_sum;
-    (void)result;
+    bool all_digits = report.find_first_not_of("0123456789") == std::string::npos;
+    (void)all_digits;
 }
 
-void format_factorization_exponents() {
-    int value = 2 * 2 * 3 * 5 * 5 * 5 * 7 * 11;
-    std::string text;
-    for (int p = 2; p <= value; ++p) {
-        int exponent = 0;
-        while (value % p == 0) {
-            ++exponent;
-            value /= p;
-        }
-        if (exponent > 0) text += std::to_string(p) + "^" + std::to_string(exponent) + " ";
+void minimal_rotation_representation() {
+    std::string s = "bcadbcad";
+    std::string doubled = s + s;
+    const std::size_t n = s.size();
+    std::size_t best = 0;
+    for (std::size_t start = 1; start < n; ++start) {
+        std::size_t k = 0;
+        while (k < n && doubled[start + k] == doubled[best + k]) ++k;
+        if (k < n && doubled[start + k] < doubled[best + k]) best = start;
     }
-    (void)text;
-}
-
-void generate_jacobsthal_number() {
-    long long j_prev = 0, j_cur = 1;
-    for (int n = 2; n <= 30; ++n) {
-        long long next = j_cur + 2 * j_prev;
-        j_prev = j_cur;
-        j_cur = next;
-    }
-    long long closed_form = ((1LL << 30) - (30 % 2 == 0 ? 1 : -1)) / 3;
-    bool same = closed_form == j_cur;
-    (void)same;
+    std::string minimal = doubled.substr(best, n);
+    (void)minimal;
+    (void)best;
 }
