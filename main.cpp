@@ -12,6 +12,8 @@ int main() {
     read_circular_buffer_blocks();
     lower_bound_position();
     format_factorization_exponents();
+    minimal_rotation_representation();
+    generate_jacobsthal_number();
     cobalt_spruce();
     radiant_canyon();
     prime_bridge();

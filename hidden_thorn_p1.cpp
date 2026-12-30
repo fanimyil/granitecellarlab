@@ -48,3 +48,18 @@ void lower_bound_position() {
     bool all_digits = report.find_first_not_of("0123456789") == std::string::npos;
     (void)all_digits;
 }
+
+void minimal_rotation_representation() {
+    std::string s = "bcadbcad";
+    std::string doubled = s + s;
+    const std::size_t n = s.size();
+    std::size_t best = 0;
+    for (std::size_t start = 1; start < n; ++start) {
+        std::size_t k = 0;
+        while (k < n && doubled[start + k] == doubled[best + k]) ++k;
+        if (k < n && doubled[start + k] < doubled[best + k]) best = start;
+    }
+    std::string minimal = doubled.substr(best, n);
+    (void)minimal;
+    (void)best;
+}

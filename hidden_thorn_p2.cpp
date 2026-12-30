@@ -49,3 +49,15 @@ void format_factorization_exponents() {
     }
     (void)text;
 }
+
+void generate_jacobsthal_number() {
+    long long j_prev = 0, j_cur = 1;
+    for (int n = 2; n <= 30; ++n) {
+        long long next = j_cur + 2 * j_prev;
+        j_prev = j_cur;
+        j_cur = next;
+    }
+    long long closed_form = ((1LL << 30) - (30 % 2 == 0 ? 1 : -1)) / 3;
+    bool same = closed_form == j_cur;
+    (void)same;
+}
