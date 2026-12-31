@@ -13,7 +13,6 @@ int main() {
     format_factorization_exponents();
     minimal_rotation_representation();
     generate_jacobsthal_number();
-    detect_square_free();
     validate_upca_barcode();
     find_smallest_prime_factor();
     check_circulant_matrix();

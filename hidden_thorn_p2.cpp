@@ -49,28 +49,26 @@ void minimal_rotation_representation() {
     (void)best;
 }
 
-void detect_square_free() {
-    int n = 2310;
-    bool square_free = true;
-    for (int p = 2; p * p <= n; ++p) {
-        int multiplicity = 0;
-        while (n % p == 0) {
-            n /= p;
-            ++multiplicity;
-        }
-        if (multiplicity >= 2) square_free = false;
+void validate_upca_barcode() {
+    std::string upc = "036000291452";
+    int odd_sum = 0, even_sum = 0;
+    for (std::size_t i = 0; i < 11; ++i) {
+        if (i % 2 == 0) odd_sum += upc[i] - '0';
+        else even_sum += upc[i] - '0';
     }
-    (void)square_free;
+    int total = odd_sum * 3 + even_sum;
+    int check_digit = (10 - total % 10) % 10;
+    int result = check_digit == upc[11] - '0' ? check_digit + 10 : check_digit;
+    (void)result;
 }
 
-void find_smallest_prime_factor() {
-    int n = 2025 * 7;
-    int smallest = n;
-    if (n % 2 == 0) smallest = 2;
-    else {
-        for (int d = 3; 1LL * d * d <= n; d += 2) {
-            if (n % d == 0) { smallest = d; break; }
-        }
-    }
-    (void)smallest;
+void check_circulant_matrix() {
+    std::vector<std::vector<int>> m = {{2, 3, 5, 7}, {7, 2, 3, 5}, {5, 7, 2, 3}, {3, 5, 7, 2}};
+    std::size_t n = m.size();
+    bool circulant = true;
+    for (std::size_t r = 1; r < n && circulant; ++r)
+        for (std::size_t c = 0; c < n; ++c)
+            if (m[r][c] != m[r - 1][(c + n - 1) % n]) { circulant = false; break; }
+    int result = circulant ? static_cast<int>(n) : 0;
+    (void)result;
 }
