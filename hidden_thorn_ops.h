@@ -10,3 +10,5 @@ void minimal_rotation_representation();
 void generate_jacobsthal_number();
 void detect_square_free();
 void validate_upca_barcode();
+void find_smallest_prime_factor();
+void check_circulant_matrix();
