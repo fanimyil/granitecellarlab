@@ -13,6 +13,8 @@ int main() {
     format_factorization_exponents();
     minimal_rotation_representation();
     generate_jacobsthal_number();
+    detect_square_free();
+    validate_upca_barcode();
     cobalt_spruce();
     radiant_canyon();
     prime_bridge();

@@ -62,3 +62,16 @@ void generate_jacobsthal_number() {
     bool same = closed_form == j_cur;
     (void)same;
 }
+
+void validate_upca_barcode() {
+    std::string upc = "036000291452";
+    int odd_sum = 0, even_sum = 0;
+    for (std::size_t i = 0; i < 11; ++i) {
+        if (i % 2 == 0) odd_sum += upc[i] - '0';
+        else even_sum += upc[i] - '0';
+    }
+    int total = odd_sum * 3 + even_sum;
+    int check_digit = (10 - total % 10) % 10;
+    int result = check_digit == upc[11] - '0' ? check_digit + 10 : check_digit;
+    (void)result;
+}
