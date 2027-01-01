@@ -81,3 +81,20 @@ void detect_polygonal_membership() {
     (void)triangular;
     (void)square;
 }
+
+void hoare_partition_scan() {
+    int values[9] = {13, 4, 17, 9, 1, 15, 6, 11, 8};
+    int pivot = values[4];
+    int i = -1, j = 9;
+    int split = 0;
+    while (true) {
+        do { ++i; } while (values[i] < pivot);
+        do { --j; } while (values[j] > pivot);
+        if (i >= j) { split = j; break; }
+        int t = values[i]; values[i] = values[j]; values[j] = t;
+    }
+    bool valid = true;
+    for (int k = 0; k <= split; ++k) valid = valid && values[k] <= pivot;
+    for (int k = split + 1; k < 9; ++k) valid = valid && values[k] >= pivot;
+    (void)valid;
+}

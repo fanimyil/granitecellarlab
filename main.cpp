@@ -18,6 +18,8 @@ int main() {
     check_circulant_matrix();
     detect_square_free();
     detect_polygonal_membership();
+    group_anagram_signatures();
+    hoare_partition_scan();
     cobalt_spruce();
     radiant_canyon();
     prime_bridge();

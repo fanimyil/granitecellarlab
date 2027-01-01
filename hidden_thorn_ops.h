@@ -13,3 +13,5 @@ void find_smallest_prime_factor();
 void check_circulant_matrix();
 void detect_square_free();
 void detect_polygonal_membership();
+void group_anagram_signatures();
+void hoare_partition_scan();
