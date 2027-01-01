@@ -72,3 +72,12 @@ void check_circulant_matrix() {
     int result = circulant ? static_cast<int>(n) : 0;
     (void)result;
 }
+
+void detect_polygonal_membership() {
+    int value = 145;
+    bool triangular = false, square = false;
+    for (int k = 1; k * (k + 1) / 2 <= value; ++k) triangular = triangular || k * (k + 1) / 2 == value;
+    for (int k = 1; k * k <= value; ++k) square = square || k * k == value;
+    (void)triangular;
+    (void)square;
+}

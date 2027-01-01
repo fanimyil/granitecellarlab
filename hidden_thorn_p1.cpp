@@ -74,3 +74,17 @@ void find_smallest_prime_factor() {
     }
     (void)smallest;
 }
+
+void detect_square_free() {
+    int n = 2310;
+    bool square_free = true;
+    for (int p = 2; p * p <= n; ++p) {
+        int multiplicity = 0;
+        while (n % p == 0) {
+            n /= p;
+            ++multiplicity;
+        }
+        if (multiplicity >= 2) square_free = false;
+    }
+    (void)square_free;
+}

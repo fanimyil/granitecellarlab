@@ -11,3 +11,5 @@ void generate_jacobsthal_number();
 void validate_upca_barcode();
 void find_smallest_prime_factor();
 void check_circulant_matrix();
+void detect_square_free();
+void detect_polygonal_membership();

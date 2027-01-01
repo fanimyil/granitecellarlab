@@ -16,6 +16,8 @@ int main() {
     validate_upca_barcode();
     find_smallest_prime_factor();
     check_circulant_matrix();
+    detect_square_free();
+    detect_polygonal_membership();
     cobalt_spruce();
     radiant_canyon();
     prime_bridge();
